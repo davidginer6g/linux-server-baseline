@@ -5,9 +5,12 @@
 
 # Generated at runtime
 *.log
+restore-*/
 
 # Backups and database dumps
 *.tar.gz
+*.tar.gz.sha256
+*.partial
 *.dump
 *.sql.gz
 *.bak
