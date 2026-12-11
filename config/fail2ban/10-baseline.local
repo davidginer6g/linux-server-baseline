@@ -1,0 +1,19 @@
+# fail2ban settings, installed as /etc/fail2ban/jail.d/10-baseline.local
+# (*.local files override the packaged *.conf defaults and survive upgrades).
+
+[DEFAULT]
+# Ban for 1 hour after 5 failures within 10 minutes.
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+# Repeat offenders get longer bans (1h, 2h, 4h ... up to 1 week).
+bantime.increment = true
+bantime.maxtime   = 1w
+# Read sshd logs from the systemd journal (recent Ubuntu has no auth.log
+# unless rsyslog is installed).
+backend = systemd
+# Ban through UFW so bans appear in "ufw status".
+banaction = ufw
+
+[sshd]
+enabled = true
