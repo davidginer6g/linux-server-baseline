@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily server baseline backup
+
+[Timer]
+# Every day at 02:30, plus a random delay of up to 30 min so many servers
+# do not all hit shared storage at the same moment.
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=30min
+# If the machine was off at 02:30, run as soon as it boots.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
