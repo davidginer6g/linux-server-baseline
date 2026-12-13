@@ -1,0 +1,25 @@
+# Secrets: real values live only on your machine. Commit .env.example instead.
+.env
+.env.*
+!.env.example
+
+# Generated at runtime
+*.log
+restore-*/
+
+# Backups and database dumps
+*.tar.gz
+*.tar.gz.sha256
+*.partial
+*.dump
+*.sql.gz
+*.bak
+
+# Editor leftovers (nano writes *.save on crash, vim writes *.swp, others *~)
+*.save
+*.swp
+*~
+
+# Personal notes, kept local only
+LEARN.md
+CLAUDE.md

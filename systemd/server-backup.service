@@ -1,0 +1,44 @@
+[Unit]
+Description=Server baseline: compressed, verified and checksummed backup
+Documentation=https://github.com/davidginer6g/linux-server-baseline
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/server-baseline/backup.env
+ExecStart=/opt/server-baseline/scripts/backup.sh
+
+# Low priority, so a backup never slows down the real workload.
+Nice=19
+IOSchedulingClass=idle
+
+# Least privilege: root, but the only capability left is reading any file
+# (CAP_DAC_READ_SEARCH). The whole filesystem is read-only except the
+# backup directory, and the service has no network at all.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+ProtectSystem=strict
+# Created by "make install". If you change BACKUP_DEST, add a drop-in with
+# the new path (sudo systemctl edit server-backup.service).
+ReadWritePaths=/var/backups/server-baseline
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+PrivateIPC=yes
+NoNewPrivileges=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
