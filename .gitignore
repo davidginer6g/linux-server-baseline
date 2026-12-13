@@ -19,3 +19,7 @@ restore-*/
 *.save
 *.swp
 *~
+
+# Personal notes, kept local only
+LEARN.md
+CLAUDE.md
